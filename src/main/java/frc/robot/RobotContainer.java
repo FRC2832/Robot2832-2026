@@ -232,7 +232,9 @@ public class RobotContainer {
                             rightTurretSubsystem.setAngle(right);
                         })));
 
-        operatorController.b().onTrue(toggleAutoAim());
+
+        // cursed controls by Connor
+        operatorController.b().and(operatorController.x()).and(operatorController.a()).and(operatorController.y().multiPress(10,.5)).onTrue(toggleAutoAim());
 
         leftTurretSubsystem.setDefaultCommand(new MoveTurretCommand(leftTurretSubsystem));
         rightTurretSubsystem.setDefaultCommand(new MoveTurretCommand(rightTurretSubsystem));
