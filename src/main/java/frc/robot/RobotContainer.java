@@ -154,6 +154,9 @@ public class RobotContainer {
                                                                             // (left)
                 ));
 
+        // Driver controls
+        // -------------------------------------------------------------------------------------------------------------------------------
+
         // Idle while the robot is disabled. This ensures the configured
         // neutral mode is applied to the drive motors while disabled.
         final var idle = new SwerveRequest.Idle();
@@ -196,7 +199,7 @@ public class RobotContainer {
         // Operator controls
         // -------------------------------------------------------------------------------------------------------------------------------
         // Intake ************************
-        operatorController.back().whileTrue(new MoveIntake(false));
+        operatorController.back().and(operatorController.start()).whileTrue(new MoveIntake(false));
         operatorController.start().whileTrue(new MoveIntake(true));
 
         operatorController.rightTrigger(.3).whileTrue(intakeRollerSubsystem.runIntakeCommand());
@@ -232,7 +235,7 @@ public class RobotContainer {
                             rightTurretSubsystem.setAngle(right);
                         })));
 
-        operatorController.b().onTrue(toggleAutoAim());
+        operatorController.b().and(operatorController.x()).and(operatorController.a()).and(operatorController.y().multiPress(10, .5)).onTrue(toggleAutoAim());
 
         leftTurretSubsystem.setDefaultCommand(new MoveTurretCommand(leftTurretSubsystem));
         rightTurretSubsystem.setDefaultCommand(new MoveTurretCommand(rightTurretSubsystem));
