@@ -221,8 +221,8 @@ public class RobotContainer {
         // .andThen(new WaitCommand(1))
         // ).onFalse(intakeExtenderSubsystem.extendIntakeCommand());
 
-        operatorController.y().whileTrue(new SpinShooterCommand());
-        operatorController.a().whileTrue(new SpinAndShootWhileReady());
+        operatorController.a().whileTrue(new SpinShooterCommand());
+        operatorController.y().whileTrue(new SpinAndShootWhileReady());
 
         operatorController.x().whileTrue(
                 leftTurretSubsystem.runOnce(() -> {
@@ -232,7 +232,7 @@ public class RobotContainer {
                             rightTurretSubsystem.setAngle(right);
                         })));
 
-        operatorController.b().onTrue(toggleAutoAim());
+        operatorController.b().multiPress(52, .012048).onTrue(toggleAutoAim())
 
         leftTurretSubsystem.setDefaultCommand(new MoveTurretCommand(leftTurretSubsystem));
         rightTurretSubsystem.setDefaultCommand(new MoveTurretCommand(rightTurretSubsystem));
