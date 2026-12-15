@@ -221,8 +221,8 @@ public class RobotContainer {
         // .andThen(new WaitCommand(1))
         // ).onFalse(intakeExtenderSubsystem.extendIntakeCommand());
 
-        operatorController.y().whileTrue(new SpinShooterCommand());
-        operatorController.a().whileTrue(new SpinAndShootWhileReady());
+        operatorController.a().whileTrue(new SpinShooterCommand());
+        operatorController.y().and(operatorController.rightBumper().multiPress(10000,5  ).and(operatorController.leftBumper().whileFalse(getAutonomousCommand()))).whileTrue(new SpinAndShootWhileReady());
 
         operatorController.x().whileTrue(
                 leftTurretSubsystem.runOnce(() -> {
